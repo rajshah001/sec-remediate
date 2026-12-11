@@ -81,7 +81,7 @@ def _build_s3_default_encryption(finding: Finding, safe_name: str) -> str:
     )
     header.extend(
         [
-            "# Review before applying. Switch sse_algorithm to \"aws:kms\" with a",
+            '# Review before applying. Switch sse_algorithm to "aws:kms" with a',
             "# kms_master_key_id if your policy requires customer-managed KMS keys.",
         ]
     )

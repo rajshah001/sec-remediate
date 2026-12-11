@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
 
@@ -28,7 +28,7 @@ console = Console()
 err_console = Console(stderr=True)
 
 
-class InputFormat(str, Enum):
+class InputFormat(StrEnum):
     """Supported input format flags."""
 
     AUTO = "auto"
@@ -130,11 +130,11 @@ def plan(
 
     if result.patches:
         table = Table(title="Generated Remediation Snippets")
-        table.add_column("Severity", style="bold")
-        table.add_column("Mode")
-        table.add_column("Rule")
-        table.add_column("Resource")
-        table.add_column("Generated File")
+        table.add_column("Severity", style="bold", no_wrap=True)
+        table.add_column("Mode", no_wrap=True)
+        table.add_column("Rule", overflow="fold")
+        table.add_column("Resource", overflow="fold")
+        table.add_column("Generated File", overflow="fold")
         for patch in result.patches:
             table.add_row(
                 patch.severity,

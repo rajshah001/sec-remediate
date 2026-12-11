@@ -47,9 +47,7 @@ def detect(source: Path | str | Any) -> str:
         first = data[0]
         if isinstance(first, dict) and (_PROWLER_MARKER_KEYS & set(first.keys())):
             return "prowler"
-        raise ValueError(
-            "JSON list does not contain recognizable Prowler finding objects."
-        )
+        raise ValueError("JSON list does not contain recognizable Prowler finding objects.")
 
     if isinstance(data, dict) and isinstance(data.get("Results"), list):
         return "trivy"
@@ -89,10 +87,7 @@ def _extract_prowler_guidance(entry: dict[str, Any]) -> str:
     if isinstance(ocsf_rem, dict) and ocsf_rem.get("desc"):
         return str(ocsf_rem["desc"]).strip()
     return str(
-        entry.get("StatusExtended")
-        or entry.get("status_detail")
-        or entry.get("message")
-        or ""
+        entry.get("StatusExtended") or entry.get("status_detail") or entry.get("message") or ""
     ).strip()
 
 
@@ -102,17 +97,12 @@ def _parse_prowler_entry(entry: dict[str, Any]) -> Finding | None:
 
     # Support both standard Prowler flat JSON and Prowler OCSF JSON objects
     metadata = entry.get("metadata") if isinstance(entry.get("metadata"), dict) else {}
-    finding_info = (
-        entry.get("finding_info") if isinstance(entry.get("finding_info"), dict) else {}
-    )
+    finding_info = entry.get("finding_info") if isinstance(entry.get("finding_info"), dict) else {}
     resources = entry.get("resources") if isinstance(entry.get("resources"), list) else []
     first_resource = resources[0] if resources and isinstance(resources[0], dict) else {}
 
     check_id = str(
-        entry.get("CheckID")
-        or entry.get("check_id")
-        or metadata.get("event_code")
-        or ""
+        entry.get("CheckID") or entry.get("check_id") or metadata.get("event_code") or ""
     ).strip()
     if not check_id:
         return None
@@ -140,9 +130,7 @@ def _parse_prowler_entry(entry: dict[str, Any]) -> Finding | None:
         entry.get("Region") or first_resource.get("region") or cloud.get("region") or ""
     ).strip()
 
-    severity = normalize_severity(
-        str(entry.get("Severity") or entry.get("severity") or "")
-    )
+    severity = normalize_severity(str(entry.get("Severity") or entry.get("severity") or ""))
     title = str(
         entry.get("CheckTitle")
         or finding_info.get("title")
@@ -190,9 +178,7 @@ def _parse_trivy_item(item: dict[str, Any], target: str, result_type: str) -> Fi
         return None
 
     cause = item.get("CauseMetadata") if isinstance(item.get("CauseMetadata"), dict) else {}
-    resource_id = str(
-        cause.get("Resource") or item.get("Resource") or target or ""
-    ).strip()
+    resource_id = str(cause.get("Resource") or item.get("Resource") or target or "").strip()
     if not resource_id:
         return None
 

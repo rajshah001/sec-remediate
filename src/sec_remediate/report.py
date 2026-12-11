@@ -45,7 +45,9 @@ def render_markdown(plan: PlanResult) -> str:
             ]
         )
         for patch in plan.patches:
-            finding_label = f"`{_md_cell(patch.finding.resource_id)}` ({_md_cell(patch.finding.title)})"
+            resource_cell = _md_cell(patch.finding.resource_id)
+            title_cell = _md_cell(patch.finding.title)
+            finding_label = f"`{resource_cell}` ({title_cell})"
             lines.append(
                 "| "
                 + " | ".join(
