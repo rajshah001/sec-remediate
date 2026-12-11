@@ -1,0 +1,50 @@
+[
+  {
+    "CheckID": "s3_bucket_level_public_access_block",
+    "CheckTitle": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+    "Status": "FAIL",
+    "StatusExtended": "S3 Bucket example-public-assets does not have Block Public Access enabled.",
+    "Severity": "high",
+    "ServiceName": "s3",
+    "ResourceType": "AwsS3Bucket",
+    "ResourceId": "example-public-assets",
+    "Region": "us-east-1",
+    "Remediation": {
+      "Recommendation": {
+        "Text": "Enable S3 Block Public Access on the bucket."
+      }
+    }
+  },
+  {
+    "CheckID": "s3_bucket_default_encryption",
+    "CheckTitle": "S3 bucket has default server-side encryption (SSE) enabled",
+    "Status": "FAIL",
+    "StatusExtended": "S3 Bucket example-app-logs does not have default encryption configured.",
+    "Severity": "medium",
+    "ServiceName": "s3",
+    "ResourceType": "AwsS3Bucket",
+    "ResourceId": "example-app-logs",
+    "Region": "us-east-1",
+    "Remediation": {
+      "Recommendation": {
+        "Text": "Configure default server-side encryption on the bucket."
+      }
+    }
+  },
+  {
+    "CheckID": "s3_bucket_level_public_access_block",
+    "CheckTitle": "S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level",
+    "Status": "PASS",
+    "StatusExtended": "S3 Bucket example-locked-archive has Block Public Access enabled.",
+    "Severity": "high",
+    "ServiceName": "s3",
+    "ResourceType": "AwsS3Bucket",
+    "ResourceId": "example-locked-archive",
+    "Region": "us-east-1",
+    "Remediation": {
+      "Recommendation": {
+        "Text": "Enable S3 Block Public Access on the bucket."
+      }
+    }
+  }
+]

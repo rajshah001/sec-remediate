@@ -1,0 +1,34 @@
+[
+  {
+    "CheckID": "ec2_securitygroup_allow_ingress_from_internet_to_high_risk_tcp_ports",
+    "CheckTitle": "Security group does not allow ingress from 0.0.0.0/0 or ::/0 to high-risk TCP ports",
+    "Status": "FAIL",
+    "StatusExtended": "Security group example-app-sg (sg-00000000000000001) allows 0.0.0.0/0 ingress on TCP port 8080.",
+    "Severity": "high",
+    "ServiceName": "ec2",
+    "ResourceType": "AwsEc2SecurityGroup",
+    "ResourceId": "sg-00000000000000001",
+    "Region": "us-west-2",
+    "Remediation": {
+      "Recommendation": {
+        "Text": "Restrict high-risk TCP port ingress to approved CIDRs."
+      }
+    }
+  },
+  {
+    "CheckID": "ec2_securitygroup_allow_ingress_from_internet_to_high_risk_tcp_ports",
+    "CheckTitle": "Security group does not allow ingress from 0.0.0.0/0 or ::/0 to high-risk TCP ports",
+    "Status": "PASS",
+    "StatusExtended": "Security group example-internal-sg (sg-00000000000000002) has no internet-open high-risk TCP ports.",
+    "Severity": "high",
+    "ServiceName": "ec2",
+    "ResourceType": "AwsEc2SecurityGroup",
+    "ResourceId": "sg-00000000000000002",
+    "Region": "us-west-2",
+    "Remediation": {
+      "Recommendation": {
+        "Text": "Restrict high-risk TCP port ingress to approved CIDRs."
+      }
+    }
+  }
+]
